@@ -20,7 +20,16 @@
 (setq use-package-always-ensure t)
 
 (use-package exec-path-from-shell)
-(exec-path-from-shell-initialize)
+;; From the Dock, Emacs uses /bin/zsh, whose .zshrc execs into an interactive
+;; fish and drops the -c command, so the shell returns nothing. Query fish
+;; directly with a non-interactive login shell, $TERM set to keep it silent.
+(setq exec-path-from-shell-shell-name
+      (seq-find #'file-exists-p
+                (list (expand-file-name "~/.nix-profile/bin/fish")
+                      "/etc/profiles/per-user/aparulek/bin/fish"))
+      exec-path-from-shell-arguments '("-l"))
+(let ((process-environment (cons "TERM=xterm-256color" process-environment)))
+  (exec-path-from-shell-initialize))
 
 ;; Disable printing warnings while compiling packages.
 (add-to-list 'display-buffer-alist

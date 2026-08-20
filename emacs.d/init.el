@@ -106,6 +106,7 @@ If CLEANUP is specified, it must be a function or lambda. It is invoked when the
                    ameyp-syntax
                    ameyp-terraform
                    ameyp-themes
+                   ameyp-tmux
                    ameyp-tramp
                    ameyp-typescript
                    ameyp-vertico

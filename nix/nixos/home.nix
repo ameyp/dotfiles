@@ -85,6 +85,9 @@
         br = "branch";
         ec = "emacsclient";
       };
+      http = {
+        sslCAInfo = "/Library/Application Support/Netskope/STAgent/download/nscacert_combined.pem";
+      };
     };
     ignores = [
       "*.~undo-tree~"

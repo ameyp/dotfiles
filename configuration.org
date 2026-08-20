@@ -1,9 +1,20 @@
-* Kitty configuration
+* Terminal configuration
+
+** Shell Location Configuration
+#+NAME: fish-path
+#+BEGIN_SRC elisp :results value
+(cond
+ ((string= system-type "darwin") "/opt/homebrew/bin/fish")
+ (t "/usr/bin/fish"))
+#+END_SRC
+
+
+** Kitty configuration
 
 This section configures git. The configuration is tangled to ~/.config/kitty/kitty.conf
 #+begin_src conf :tangle "~/.config/kitty/kitty.conf" :mkdirp yes :file-mode #o444 :noweb yes
   # Configure the shell
-  shell /usr/bin/fish --interactive --login
+  shell <<fish-path()>> --interactive --login
   shell_integration enabled
 
   # Appearance
@@ -28,6 +39,22 @@ This section configures git. The configuration is tangled to ~/.config/kitty/kit
   macos_option_as_alt both
 #+end_src
 
+** Ghostty configuration
+
+This section configures ghostty. The configuration is tangled to ~/.config/ghostty/config.
+
+#+begin_src conf :tangle "~/.config/ghostty/config" :mkdirp yes :file-mode #o444 :noweb yes
+  # Configure the shell
+  command = <<fish-path()>> --interactive --login
+  shell-integration = fish
+  font-family = NotoSansM Nerd Font Mono
+  font-size = 15
+  cursor-style-blink = false
+  theme = Banana Blueberry
+  macos-option-as-alt = true
+  keybind = ctrl+z=reload_config
+
+#+end_src
 
 * Git Configuration
 This file configures git. It is tangled from [[file:./git.org][git.org]].
@@ -124,7 +151,7 @@ The configuration is split into multiple files for better organization.
 
 ** Core Configuration
 :PROPERTIES:
-:header-args:fish: :tangle /home/amey/.config/fish/config.fish :mkdirp yes :file-mode #o444
+:header-args:fish: :tangle ~/.config/fish/config.fish :mkdirp yes :file-mode #o444
 :END:
 
 This is the main configuration file for fish.
@@ -213,7 +240,7 @@ This is the main configuration file for fish.
 
 ** Prompt
 :PROPERTIES:
-:header-args:fish: :tangle /home/amey/.config/fish/functions/fish_prompt.fish :mkdirp yes :file-mode #o444
+:header-args:fish: :tangle ~/.config/fish/functions/fish_prompt.fish :mkdirp yes :file-mode #o444
 :END:
 
 This file defines the fish prompt.
