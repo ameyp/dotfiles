@@ -37,7 +37,6 @@
 
     pkgs.age
     pkgs.rage
-    pkgs.pinentry-gtk2
 
     # lsp
     pkgs.tailwindcss-language-server

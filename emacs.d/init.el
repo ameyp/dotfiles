@@ -68,8 +68,8 @@ If CLEANUP is specified, it must be a function or lambda. It is invoked when the
     (process-send-string process stdin)
     (process-send-eof process)))
 
-;; Load config files
-(mapcar 'require '(;; load the essential packages first
+;; Load config files. A failing module must not abort the rest of init.
+(dolist (module '(;; load the essential packages first
                    ameyp-packages
                    ameyp-dired
                    ameyp-direnv
@@ -106,7 +106,6 @@ If CLEANUP is specified, it must be a function or lambda. It is invoked when the
                    ameyp-syntax
                    ameyp-terraform
                    ameyp-themes
-                   ameyp-tmux
                    ameyp-tramp
                    ameyp-typescript
                    ameyp-vertico
@@ -114,6 +113,13 @@ If CLEANUP is specified, it must be a function or lambda. It is invoked when the
                    ameyp-yaml
                    ameyp-zig
                    ))
+  (condition-case err
+      (require module)
+    (error
+     (display-warning 'ameyp-init
+                      (format "Failed to load %s: %s" module
+                              (error-message-string err))
+                      :error))))
 
 ;; This packages implements the kitty keyboard protocol for emacs, making it possible to use keybinds
 ;; like C-, even in terminal windows. By default, kitty needs terminal programs to implement its protocol

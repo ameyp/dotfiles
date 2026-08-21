@@ -136,6 +136,7 @@ See `org-capture-templates' for more information."
   :bind
   (("C-c n f" . org-roam-node-find)
    ("C-c n i" . org-roam-node-insert)
+   :map org-mode-map
    ("C-<tab>" . completion-at-point))
   )
 
