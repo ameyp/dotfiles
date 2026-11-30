@@ -1,17 +1,15 @@
 { config, lib, pkgs, ... }: let
-  hms = "${pkgs.home-manager}/bin/home-manager switch --flake \"path:$HOME/.dotfiles/nix/nixos#macos\"";
-  nds = "darwin-rebuild switch --flake \"$HOME/.dotfiles/nix/nixos#macos\"";
+  nds = "sudo darwin-rebuild switch --flake \"$HOME/.dotfiles/nix/nixos#macos\"";
 in {
   home.username = lib.mkDefault "amey";
   home.homeDirectory = lib.mkDefault "/Users/${config.home.username}";
 
   programs.zsh = {
     shellAliases = {
-      hms = lib.mkDefault hms;
       nds = lib.mkDefault nds;
     };
     envExtra = ''
-      [[ -f /opt/homebrew/bin/brew ]] && export PATH=/opt/homebrew/bin:/opt/homebrew/sbin:$PATH
+      [[ -f /opt/homebrew/bin/brew ]] && export PATH=$PATH:/opt/homebrew/bin:/opt/homebrew/sbin
 
       # Nix
       NIX_DAEMON="/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh"
@@ -23,14 +21,15 @@ in {
 
   programs.fish = {
     shellAbbrs = {
-      hms = hms;
       nds = nds;
     };
     shellInit = ''
-      # Configure homebrew
+      # Configure homebrew. Added to the tail of $PATH rather than to
+      # fish_user_paths, which fish always prepends, so that nix-provided tools
+      # win over a Homebrew formula of the same name.
       if test -f /opt/homebrew/bin/brew
-        fish_add_path /opt/homebrew/bin
-        fish_add_path /opt/homebrew/sbin
+        fish_add_path --path --append /opt/homebrew/bin
+        fish_add_path --path --append /opt/homebrew/sbin
       end
 
       # Configure nix

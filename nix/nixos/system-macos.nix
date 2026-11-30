@@ -20,6 +20,8 @@ in {
 
     users.users."${cfg.username}".home = "/Users/${cfg.username}";
 
+    system.primaryUser = cfg.username;
+
     # In order to add custom DNS servers using scutil, create a file with the following content:
     # open
     # d.init

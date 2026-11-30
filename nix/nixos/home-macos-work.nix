@@ -1,6 +1,5 @@
 { config, lib, pkgs, ... }: let
-  hms = "${pkgs.home-manager}/bin/home-manager switch --flake \"path:$HOME/.dotfiles/nix/nixos#macos-work\"";
-  nds = "darwin-rebuild switch --flake \"$HOME/.dotfiles/nix/nixos#macos-work\"";
+  nds = "sudo darwin-rebuild switch --flake \"$HOME/.dotfiles/nix/nixos#macos-work\"";
 in {
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
@@ -13,16 +12,19 @@ in {
 
   programs.zsh = {
     shellAliases = {
-      hms = lib.mkForce hms;
       nds = lib.mkForce nds;
     };
   };
 
   programs.fish = {
     shellAbbrs = {
-      hms = lib.mkForce hms;
       nds = lib.mkForce nds;
     };
+    shellInit = ''
+      if test -d "$HOME/.dotfiles-work/bin"
+        fish_add_path --global "$HOME/.dotfiles-work/bin"
+      end
+    '';
   };
 
   programs.kitty.settings = {

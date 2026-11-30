@@ -241,29 +241,6 @@
             ./home.nix
           ];
         };
-        "macos" = home-manager.lib.homeManagerConfiguration {
-          pkgs = darwin-pkgs;
-
-          # Specify your home configuration modules here, for example,
-          # the path to your home.nix.
-          modules = [
-            ./home-macos.nix
-            ./home-personal.nix
-            ./home.nix
-          ];
-        };
-        "macos-work" = home-manager.lib.homeManagerConfiguration {
-          pkgs = darwin-pkgs;
-
-          # Specify your home configuration modules here, for example,
-          # the path to your home.nix.
-          modules = [
-            ./home-macos-work.nix
-            ./home-macos.nix
-            ./home-work.nix
-            ./home.nix
-          ];
-        };
       };
     };
 }

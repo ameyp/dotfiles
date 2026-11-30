@@ -123,6 +123,11 @@
       ls = "${pkgs.lsd}/bin/lsd";
     };
     shellInit = ''
+      # Keep fish_user_paths out of universal scope so PATH is rebuilt from this
+      # config on every shell. Without this, a bare fish_add_path anywhere (e.g.
+      # in ~/.fish-extra) persists entries that then outrank whatever we set here.
+      set -g fish_user_paths $fish_user_paths
+
       set -x XDG_DATA_HOME $HOME/.local/share
       set -x XDG_CONFIG_HOME $HOME/.config
       set -x XDG_DATA_DIRS $HOME/.nix-profile/share:/usr/local/share/:/usr/share/
@@ -139,15 +144,15 @@
       set -x RIPGREP_CONFIG_PATH $HOME/.ripgreprc
 
       if test -d "$HOME/.local"
-        fish_add_path "$HOME/.local"
+        fish_add_path --global "$HOME/.local"
       end
 
       if test -d "$HOME/.local/bin"
-        fish_add_path "$HOME/.local/bin"
+        fish_add_path --global "$HOME/.local/bin"
       end
 
       if test -d "$HOME/.npm/bin"
-        fish_add_path "$HOME/.npm/bin"
+        fish_add_path --global "$HOME/.npm/bin"
       end
 
       eval (${pkgs.direnv}/bin/direnv hook fish)
@@ -167,9 +172,9 @@
       # The documentation says to execute this interactively.
       if test -d "$HOME/.pyenv"
         set -Ux PYENV_ROOT "$HOME/.pyenv"
-        fish_add_path "$PYENV_ROOT/bin"
+        fish_add_path --global "$PYENV_ROOT/bin"
         pyenv init - | source
-        fish_add_path "$PYENV_ROOT/shims"
+        fish_add_path --global "$PYENV_ROOT/shims"
       end
 
       # https://github.com/atuinsh/atuin?tab=readme-ov-file#fish
