@@ -8,4 +8,11 @@
   home.packages = [
     pkgs.emacsAmeyWithPackages
   ];
+
+  # Ghostty's Linux default copies a selection to PRIMARY only, so
+  # Ctrl+Shift+V and Emacs yank (which read CLIPBOARD) miss it.
+  # `clipboard` writes the selection to both.
+  home.file."${config.xdg.configHome}/ghostty/config".text = lib.mkAfter ''
+    copy-on-select = clipboard
+  '';
 }
